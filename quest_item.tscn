@@ -1,0 +1,30 @@
+[gd_scene load_steps=3 format=3 uid="uid://c8qm1hq8x6ym"]
+
+[ext_resource type="Script" path="res://quest_item.gd" id="1_quest_item"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pickup"]
+radius = 30.0
+
+[node name="QuestItem" type="Area2D"]
+script = ExtResource("1_quest_item")
+
+[node name="VisualIndicator" type="Polygon2D" parent="."]
+color = Color(1, 0.8, 0.2, 1)
+polygon = PackedVector2Array(-15, -5, 0, -20, 15, -5, 10, 10, -10, 10)
+
+[node name="Glow" type="Polygon2D" parent="."]
+color = Color(1, 1, 0.5, 0.5)
+polygon = PackedVector2Array(-20, -8, 0, -25, 20, -8, 15, 15, -15, 15)
+
+[node name="InteractIndicator" type="Label" parent="."]
+visible = false
+offset_left = -8.0
+offset_top = -40.0
+offset_right = 8.0
+offset_bottom = -25.0
+text = "!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_pickup")

@@ -1,0 +1,341 @@
+[gd_scene load_steps=11 format=3 uid="uid://e8sm1hq8x6ym"]
+
+[ext_resource type="PackedScene" uid="uid://bvt8qnxwqy3ey" path="res://player.tscn" id="1_player"]
+[ext_resource type="PackedScene" uid="uid://duah71j3glpcq" path="res://npc.tscn" id="2_npc"]
+[ext_resource type="PackedScene" uid="uid://d2u0lp08bk2p2" path="res://dialogue_box.tscn" id="3_dialogue"]
+[ext_resource type="PackedScene" uid="uid://djxp2nw8ymk4b" path="res://minimap.tscn" id="4_minimap"]
+[ext_resource type="PackedScene" uid="uid://b5yqm1hq8x6ym" path="res://scene_transition.tscn" id="5_transition"]
+[ext_resource type="PackedScene" path="res://wandering_npc.tscn" id="6_wandering"]
+[ext_resource type="PackedScene" path="res://pickup_notification.tscn" id="7_pickup"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_horse"]
+size = Vector2(60, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_blocker"]
+size = Vector2(120, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_border"]
+size = Vector2(50, 1800)
+
+[node name="MongolianSteppeKhan" type="Node2D"]
+
+[node name="Ground" type="Node2D" parent="."]
+
+[node name="BaseGrassland" type="ColorRect" parent="Ground"]
+offset_right = 2400.0
+offset_bottom = 1800.0
+color = Color(0.45, 0.55, 0.35, 1)
+
+[node name="DarkGrassPatch1" type="ColorRect" parent="Ground"]
+offset_left = 250.0
+offset_top = 650.0
+offset_right = 450.0
+offset_bottom = 800.0
+color = Color(0.35, 0.5, 0.3, 1)
+
+[node name="DarkGrassPatch2" type="ColorRect" parent="Ground"]
+offset_left = 1100.0
+offset_top = 750.0
+offset_right = 1350.0
+offset_bottom = 900.0
+color = Color(0.35, 0.5, 0.3, 1)
+
+[node name="DarkGrassPatch3" type="ColorRect" parent="Ground"]
+offset_left = 400.0
+offset_top = 1000.0
+offset_right = 600.0
+offset_bottom = 1150.0
+color = Color(0.35, 0.5, 0.3, 1)
+
+[node name="DirtRoad" type="ColorRect" parent="Ground"]
+offset_left = 725.0
+offset_top = 600.0
+offset_right = 875.0
+offset_bottom = 1200.0
+color = Color(0.38, 0.3, 0.18, 1)
+
+[node name="Structures" type="Node2D" parent="."]
+
+[node name="KhanLargeYurt" type="StaticBody2D" parent="Structures" groups=["buildings"]]
+position = Vector2(800, 300)
+
+[node name="YurtFelt" type="Polygon2D" parent="Structures/KhanLargeYurt"]
+color = Color(0.95, 0.92, 0.85, 1)
+polygon = PackedVector2Array(-100, 0, -70, -70, 0, -100, 70, -70, 100, 0, 70, 70, 0, 100, -70, 70)
+
+[node name="YurtDoor" type="ColorRect" parent="Structures/KhanLargeYurt"]
+offset_left = -30.0
+offset_top = 40.0
+offset_right = 30.0
+offset_bottom = 100.0
+color = Color(0.4, 0.3, 0.2, 1)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Structures/KhanLargeYurt"]
+polygon = PackedVector2Array(-100, 0, -70, -70, 0, -100, 70, -70, 100, 0, 70, 70, 0, 100, -70, 70)
+
+[node name="CompoundYurt1" type="StaticBody2D" parent="Structures" groups=["buildings"]]
+position = Vector2(600, 350)
+
+[node name="YurtFelt" type="Polygon2D" parent="Structures/CompoundYurt1"]
+color = Color(0.95, 0.92, 0.85, 1)
+polygon = PackedVector2Array(-50, 0, -35, -35, 0, -50, 35, -35, 50, 0, 35, 35, 0, 50, -35, 35)
+
+[node name="YurtDoor" type="ColorRect" parent="Structures/CompoundYurt1"]
+offset_left = -15.0
+offset_top = 20.0
+offset_right = 15.0
+offset_bottom = 50.0
+color = Color(0.4, 0.3, 0.2, 1)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Structures/CompoundYurt1"]
+polygon = PackedVector2Array(-50, 0, -35, -35, 0, -50, 35, -35, 50, 0, 35, 35, 0, 50, -35, 35)
+
+[node name="CompoundYurt2" type="StaticBody2D" parent="Structures" groups=["buildings"]]
+position = Vector2(1000, 350)
+
+[node name="YurtFelt" type="Polygon2D" parent="Structures/CompoundYurt2"]
+color = Color(0.95, 0.92, 0.85, 1)
+polygon = PackedVector2Array(-50, 0, -35, -35, 0, -50, 35, -35, 50, 0, 35, 35, 0, 50, -35, 35)
+
+[node name="YurtDoor" type="ColorRect" parent="Structures/CompoundYurt2"]
+offset_left = -15.0
+offset_top = 20.0
+offset_right = 15.0
+offset_bottom = 50.0
+color = Color(0.4, 0.3, 0.2, 1)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Structures/CompoundYurt2"]
+polygon = PackedVector2Array(-50, 0, -35, -35, 0, -50, 35, -35, 50, 0, 35, 35, 0, 50, -35, 35)
+
+[node name="Decorations" type="Node2D" parent="."]
+
+[node name="RedBanner1" type="ColorRect" parent="Decorations"]
+offset_left = 770.0
+offset_top = 150.0
+offset_right = 790.0
+offset_bottom = 230.0
+color = Color(0.8, 0.2, 0.2, 1)
+
+[node name="RedBanner2" type="ColorRect" parent="Decorations"]
+offset_left = 810.0
+offset_top = 150.0
+offset_right = 830.0
+offset_bottom = 230.0
+color = Color(0.8, 0.2, 0.2, 1)
+
+[node name="RedBanner3" type="ColorRect" parent="Decorations"]
+offset_left = 550.0
+offset_top = 280.0
+offset_right = 570.0
+offset_bottom = 340.0
+color = Color(0.8, 0.2, 0.2, 1)
+
+[node name="RedBanner4" type="ColorRect" parent="Decorations"]
+offset_left = 1030.0
+offset_top = 280.0
+offset_right = 1050.0
+offset_bottom = 340.0
+color = Color(0.8, 0.2, 0.2, 1)
+
+[node name="Horse1" type="StaticBody2D" parent="Decorations"]
+position = Vector2(500, 480)
+
+[node name="HorseBody" type="ColorRect" parent="Decorations/Horse1"]
+offset_left = -30.0
+offset_top = -20.0
+offset_right = 30.0
+offset_bottom = 20.0
+color = Color(0.35, 0.25, 0.15, 1)
+
+[node name="HorseHead" type="ColorRect" parent="Decorations/Horse1"]
+offset_left = 20.0
+offset_top = -25.0
+offset_right = 35.0
+offset_bottom = -5.0
+color = Color(0.35, 0.25, 0.15, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Decorations/Horse1"]
+shape = SubResource("RectangleShape2D_horse")
+
+[node name="Horse2" type="StaticBody2D" parent="Decorations"]
+position = Vector2(1100, 480)
+
+[node name="HorseBody" type="ColorRect" parent="Decorations/Horse2"]
+offset_left = -30.0
+offset_top = -20.0
+offset_right = 30.0
+offset_bottom = 20.0
+color = Color(0.3, 0.2, 0.1, 1)
+
+[node name="HorseHead" type="ColorRect" parent="Decorations/Horse2"]
+offset_left = 20.0
+offset_top = -25.0
+offset_right = 35.0
+offset_bottom = -5.0
+color = Color(0.3, 0.2, 0.1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Decorations/Horse2"]
+shape = SubResource("RectangleShape2D_horse")
+
+[node name="Rock1" type="StaticBody2D" parent="Decorations"]
+position = Vector2(300, 700)
+
+[node name="RockShape" type="Polygon2D" parent="Decorations/Rock1"]
+color = Color(0.5, 0.5, 0.5, 1)
+polygon = PackedVector2Array(-20, 10, -15, -15, 0, -20, 15, -15, 20, 5, 10, 15, -10, 15)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Decorations/Rock1"]
+polygon = PackedVector2Array(-20, 10, -15, -15, 0, -20, 15, -15, 20, 5, 10, 15, -10, 15)
+
+[node name="Rock2" type="StaticBody2D" parent="Decorations"]
+position = Vector2(1300, 800)
+
+[node name="RockShape" type="Polygon2D" parent="Decorations/Rock2"]
+color = Color(0.5, 0.5, 0.5, 1)
+polygon = PackedVector2Array(-20, 10, -15, -15, 0, -20, 15, -15, 20, 5, 10, 15, -10, 15)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Decorations/Rock2"]
+polygon = PackedVector2Array(-20, 10, -15, -15, 0, -20, 15, -15, 20, 5, 10, 15, -10, 15)
+
+[node name="Rock3" type="StaticBody2D" parent="Decorations"]
+position = Vector2(550, 1050)
+
+[node name="RockShape" type="Polygon2D" parent="Decorations/Rock3"]
+color = Color(0.5, 0.5, 0.5, 1)
+polygon = PackedVector2Array(-20, 10, -15, -15, 0, -20, 15, -15, 20, 5, 10, 15, -10, 15)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Decorations/Rock3"]
+polygon = PackedVector2Array(-20, 10, -15, -15, 0, -20, 15, -15, 20, 5, 10, 15, -10, 15)
+
+[node name="GrassTuft1" type="Polygon2D" parent="Decorations"]
+position = Vector2(220, 650)
+color = Color(0.3, 0.45, 0.25, 1)
+polygon = PackedVector2Array(-10, 5, -5, -5, 0, -8, 5, -5, 10, 5)
+
+[node name="GrassTuft2" type="Polygon2D" parent="Decorations"]
+position = Vector2(1380, 850)
+color = Color(0.3, 0.45, 0.25, 1)
+polygon = PackedVector2Array(-10, 5, -5, -5, 0, -8, 5, -5, 10, 5)
+
+[node name="NPCs" type="Node2D" parent="."]
+
+[node name="GuardCaptainTemujin" parent="NPCs" instance=ExtResource("2_npc")]
+position = Vector2(750, 450)
+npc_name = "Guard Captain Temujin"
+dialogue_lines = Array[String](["Halt! The Great Khan does not receive random visitors.", "Do you have a recommendation from the plaza merchants?", "Return to the plaza and prove yourself worthy.", "Help at least two merchants - then we'll talk.", "The Khan's time is valuable - don't waste it."])
+
+[node name="GuardKhulan" parent="NPCs" instance=ExtResource("2_npc")]
+position = Vector2(850, 450)
+npc_name = "Guard Khulan"
+dialogue_lines = Array[String](["This area is restricted to authorized traders only.", "Prove yourself to the merchants first.", "Two merchant recommendations will grant you an audience.", "Until then, turn back.", "The plaza is south from here."])
+
+[node name="ElderAdvisor" parent="NPCs" instance=ExtResource("2_npc")]
+position = Vector2(950, 320)
+npc_name = "Elder Advisor Sukhbat"
+dialogue_lines = Array[String](["The Great Khan built this settlement on the Silk Road.", "All trade routes pass through here - it's our lifeblood.", "Merchants, travelers, caravans from east and west...", "But only the worthy earn the Khan's partnership.", "Show your value through deeds, not words."])
+
+[node name="PatrolGuard1" parent="NPCs" instance=ExtResource("6_wandering")]
+position = Vector2(650, 350)
+npc_name = "Guard Altan"
+dialogue_lines = Array[String](["Halt! State your business!", "I'm on patrol - keeping the compound secure.", "The Khan's safety is our highest priority.", "No unauthorized persons beyond this point.", "Move along unless you have official business."])
+wander_radius = 120.0
+wander_speed = 28.0
+pause_time_min = 2.5
+pause_time_max = 4.5
+
+[node name="PatrolGuard2" parent="NPCs" instance=ExtResource("6_wandering")]
+position = Vector2(950, 350)
+npc_name = "Guard Tseren"
+dialogue_lines = Array[String](["Everything is secure on my watch.", "The Khan's compound has never been breached.", "We take our duties very seriously here.", "Captain Temujin trained us well.", "Always vigilant, always ready."])
+wander_radius = 100.0
+pause_time_max = 4.0
+
+[node name="Servant1" parent="NPCs" instance=ExtResource("6_wandering")]
+position = Vector2(550, 280)
+npc_name = "Servant Chimeg"
+dialogue_lines = Array[String](["*carrying imaginary supplies*", "So much to prepare for the Khan's daily audiences!", "The visiting dignitaries always require special accommodations.", "I've been serving the Khan's household for ten years.", "It's an honor, but the work never ends!"])
+wander_radius = 90.0
+wander_speed = 35.0
+pause_time_min = 1.5
+pause_time_max = 3.0
+
+[node name="Servant2" parent="NPCs" instance=ExtResource("6_wandering")]
+position = Vector2(1050, 280)
+npc_name = "Cook Naran"
+dialogue_lines = Array[String](["The Khan expects a feast tonight!", "Important guests from the eastern provinces.", "I need fresh spices - the good ones from Merchant Tuya.", "But I heard bandits stole her shipment?", "This is a disaster! How can I cook without proper spices?"])
+wander_radius = 85.0
+wander_speed = 32.0
+pause_time_max = 3.5
+
+[node name="ForeignDiplomat" parent="NPCs" instance=ExtResource("6_wandering")]
+position = Vector2(700, 250)
+npc_name = "Diplomat Rashid"
+dialogue_lines = Array[String](["I've traveled from Persia to meet the Great Khan.", "The Silk Road connects our civilizations.", "My sultan sent gifts - the finest carpets and jewels.", "We seek a trade agreement for safe passage.", "Your Khan is... difficult to impress, I'm told."])
+wander_radius = 75.0
+wander_speed = 24.0
+pause_time_min = 3.0
+
+[node name="ChineseScholar" parent="NPCs" instance=ExtResource("6_wandering")]
+position = Vector2(900, 250)
+npc_name = "Scholar Li Wei"
+dialogue_lines = Array[String](["I've come from the Ming court as an observer.", "The Khan's methods of governance are... fascinating.", "In China, we have extensive bureaucracy.", "Here, the Khan rules with more direct authority.", "Both systems have merit, I suppose."])
+wander_radius = 70.0
+wander_speed = 22.0
+pause_time_min = 3.5
+pause_time_max = 5.5
+
+[node name="StableHand" parent="NPCs" instance=ExtResource("6_wandering")]
+position = Vector2(520, 420)
+npc_name = "Stable Hand Dorj"
+dialogue_lines = Array[String](["The Khan's horses are the finest in the land!", "I tend to them every day - grooming, feeding, training.", "Did you know the Khan's personal mount can run for days?", "Merchant Erdene lost a horse recently. Shame.", "If it wanders here, I'll recognize it for sure."])
+wander_radius = 95.0
+
+[node name="GuardBlocker" type="StaticBody2D" parent="NPCs"]
+position = Vector2(800, 470)
+
+[node name="BlockerShape" type="CollisionShape2D" parent="NPCs/GuardBlocker"]
+shape = SubResource("RectangleShape2D_blocker")
+
+[node name="Borders" type="StaticBody2D" parent="."]
+
+[node name="WestWall" type="CollisionShape2D" parent="Borders"]
+position = Vector2(-25, 900)
+shape = SubResource("RectangleShape2D_border")
+
+[node name="EastWall" type="CollisionShape2D" parent="Borders"]
+position = Vector2(2425, 900)
+shape = SubResource("RectangleShape2D_border")
+
+[node name="NorthWall" type="CollisionShape2D" parent="Borders"]
+position = Vector2(1200, -25)
+rotation = 1.5708
+shape = SubResource("RectangleShape2D_border")
+
+[node name="SouthWall" type="CollisionShape2D" parent="Borders"]
+position = Vector2(1200, 1825)
+rotation = 1.5708
+shape = SubResource("RectangleShape2D_border")
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector2(800, 1050)
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+limit_left = 0
+limit_top = 0
+limit_right = 2400
+limit_bottom = 1800
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Minimap" parent="UI" instance=ExtResource("4_minimap")]
+
+[node name="DialogueBox" parent="UI" instance=ExtResource("3_dialogue")]
+
+[node name="PickupNotification" parent="UI" instance=ExtResource("7_pickup")]
+
+[node name="Transitions" type="Node2D" parent="."]
+
+[node name="SouthTransition" parent="Transitions" instance=ExtResource("5_transition")]
+position = Vector2(800, 1150)
+target_scene = "res://mongolian_steppe_plaza.tscn"
+spawn_position = Vector2(800, 200)

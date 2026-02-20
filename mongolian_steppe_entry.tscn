@@ -1,0 +1,320 @@
+[gd_scene load_steps=11 format=3 uid="uid://c7qm1hq8x6ym"]
+
+[ext_resource type="PackedScene" uid="uid://bvt8qnxwqy3ey" path="res://player.tscn" id="1_player"]
+[ext_resource type="PackedScene" uid="uid://duah71j3glpcq" path="res://npc.tscn" id="2_npc"]
+[ext_resource type="PackedScene" uid="uid://d2u0lp08bk2p2" path="res://dialogue_box.tscn" id="3_dialogue"]
+[ext_resource type="PackedScene" uid="uid://djxp2nw8ymk4b" path="res://minimap.tscn" id="4_minimap"]
+[ext_resource type="PackedScene" uid="uid://b5yqm1hq8x6ym" path="res://scene_transition.tscn" id="5_transition"]
+[ext_resource type="PackedScene" path="res://quest_item.tscn" id="6_quest_item"]
+[ext_resource type="PackedScene" path="res://wandering_npc.tscn" id="7_wandering"]
+[ext_resource type="PackedScene" path="res://pickup_notification.tscn" id="8_pickup"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_stall"]
+size = Vector2(80, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_border"]
+size = Vector2(2400, 50)
+
+[node name="MongolianSteppeEntry" type="Node2D"]
+
+[node name="Ground" type="Node2D" parent="."]
+
+[node name="BaseGrassland" type="ColorRect" parent="Ground"]
+offset_right = 2400.0
+offset_bottom = 1800.0
+color = Color(0.45, 0.55, 0.35, 1)
+
+[node name="DarkGrassPatch1" type="ColorRect" parent="Ground"]
+offset_left = 300.0
+offset_top = 200.0
+offset_right = 550.0
+offset_bottom = 400.0
+color = Color(0.35, 0.5, 0.3, 1)
+
+[node name="DarkGrassPatch2" type="ColorRect" parent="Ground"]
+offset_left = 1800.0
+offset_top = 300.0
+offset_right = 2100.0
+offset_bottom = 500.0
+color = Color(0.35, 0.5, 0.3, 1)
+
+[node name="DarkGrassPatch3" type="ColorRect" parent="Ground"]
+offset_left = 400.0
+offset_top = 1300.0
+offset_right = 700.0
+offset_bottom = 1500.0
+color = Color(0.35, 0.5, 0.3, 1)
+
+[node name="DarkGrassPatch4" type="ColorRect" parent="Ground"]
+offset_left = 1700.0
+offset_top = 1250.0
+offset_right = 2000.0
+offset_bottom = 1450.0
+color = Color(0.35, 0.5, 0.3, 1)
+
+[node name="HorizontalDirtRoad" type="ColorRect" parent="Ground"]
+offset_top = 800.0
+offset_right = 2400.0
+offset_bottom = 1000.0
+color = Color(0.38, 0.3, 0.18, 1)
+
+[node name="Structures" type="Node2D" parent="."]
+
+[node name="Yurt1" type="StaticBody2D" parent="Structures" groups=["buildings"]]
+position = Vector2(600, 500)
+
+[node name="YurtFelt" type="Polygon2D" parent="Structures/Yurt1"]
+color = Color(0.95, 0.92, 0.85, 1)
+polygon = PackedVector2Array(-50, 0, -35, -35, 0, -50, 35, -35, 50, 0, 35, 35, 0, 50, -35, 35)
+
+[node name="YurtDoor" type="ColorRect" parent="Structures/Yurt1"]
+offset_left = -15.0
+offset_top = 20.0
+offset_right = 15.0
+offset_bottom = 50.0
+color = Color(0.4, 0.3, 0.2, 1)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Structures/Yurt1"]
+polygon = PackedVector2Array(-50, 0, -35, -35, 0, -50, 35, -35, 50, 0, 35, 35, 0, 50, -35, 35)
+
+[node name="Yurt2" type="StaticBody2D" parent="Structures" groups=["buildings"]]
+position = Vector2(600, 1300)
+
+[node name="YurtFelt" type="Polygon2D" parent="Structures/Yurt2"]
+color = Color(0.95, 0.92, 0.85, 1)
+polygon = PackedVector2Array(-50, 0, -35, -35, 0, -50, 35, -35, 50, 0, 35, 35, 0, 50, -35, 35)
+
+[node name="YurtDoor" type="ColorRect" parent="Structures/Yurt2"]
+offset_left = -15.0
+offset_top = 20.0
+offset_right = 15.0
+offset_bottom = 50.0
+color = Color(0.4, 0.3, 0.2, 1)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Structures/Yurt2"]
+polygon = PackedVector2Array(-50, 0, -35, -35, 0, -50, 35, -35, 50, 0, 35, 35, 0, 50, -35, 35)
+
+[node name="Yurt3" type="StaticBody2D" parent="Structures" groups=["buildings"]]
+position = Vector2(1800, 500)
+
+[node name="YurtFelt" type="Polygon2D" parent="Structures/Yurt3"]
+color = Color(0.95, 0.92, 0.85, 1)
+polygon = PackedVector2Array(-50, 0, -35, -35, 0, -50, 35, -35, 50, 0, 35, 35, 0, 50, -35, 35)
+
+[node name="YurtDoor" type="ColorRect" parent="Structures/Yurt3"]
+offset_left = -15.0
+offset_top = 20.0
+offset_right = 15.0
+offset_bottom = 50.0
+color = Color(0.4, 0.3, 0.2, 1)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Structures/Yurt3"]
+polygon = PackedVector2Array(-50, 0, -35, -35, 0, -50, 35, -35, 50, 0, 35, 35, 0, 50, -35, 35)
+
+[node name="Yurt4" type="StaticBody2D" parent="Structures" groups=["buildings"]]
+position = Vector2(1800, 1300)
+
+[node name="YurtFelt" type="Polygon2D" parent="Structures/Yurt4"]
+color = Color(0.95, 0.92, 0.85, 1)
+polygon = PackedVector2Array(-50, 0, -35, -35, 0, -50, 35, -35, 50, 0, 35, 35, 0, 50, -35, 35)
+
+[node name="YurtDoor" type="ColorRect" parent="Structures/Yurt4"]
+offset_left = -15.0
+offset_top = 20.0
+offset_right = 15.0
+offset_bottom = 50.0
+color = Color(0.4, 0.3, 0.2, 1)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Structures/Yurt4"]
+polygon = PackedVector2Array(-50, 0, -35, -35, 0, -50, 35, -35, 50, 0, 35, 35, 0, 50, -35, 35)
+
+[node name="MarketStall1" type="StaticBody2D" parent="Structures" groups=["buildings"]]
+position = Vector2(1200, 700)
+
+[node name="StallBase" type="ColorRect" parent="Structures/MarketStall1"]
+offset_left = -40.0
+offset_top = -30.0
+offset_right = 40.0
+offset_bottom = 30.0
+color = Color(0.45, 0.35, 0.25, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Structures/MarketStall1"]
+shape = SubResource("RectangleShape2D_stall")
+
+[node name="MarketStall2" type="StaticBody2D" parent="Structures" groups=["buildings"]]
+position = Vector2(1200, 1100)
+
+[node name="StallBase" type="ColorRect" parent="Structures/MarketStall2"]
+offset_left = -40.0
+offset_top = -30.0
+offset_right = 40.0
+offset_bottom = 30.0
+color = Color(0.45, 0.35, 0.25, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Structures/MarketStall2"]
+shape = SubResource("RectangleShape2D_stall")
+
+[node name="Decorations" type="Node2D" parent="."]
+
+[node name="Rock1" type="StaticBody2D" parent="Decorations"]
+position = Vector2(400, 250)
+
+[node name="RockShape" type="Polygon2D" parent="Decorations/Rock1"]
+color = Color(0.5, 0.5, 0.5, 1)
+polygon = PackedVector2Array(-20, 10, -15, -15, 0, -20, 15, -15, 20, 5, 10, 15, -10, 15)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Decorations/Rock1"]
+polygon = PackedVector2Array(-20, 10, -15, -15, 0, -20, 15, -15, 20, 5, 10, 15, -10, 15)
+
+[node name="Rock2" type="StaticBody2D" parent="Decorations"]
+position = Vector2(1900, 350)
+
+[node name="RockShape" type="Polygon2D" parent="Decorations/Rock2"]
+color = Color(0.5, 0.5, 0.5, 1)
+polygon = PackedVector2Array(-20, 10, -15, -15, 0, -20, 15, -15, 20, 5, 10, 15, -10, 15)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Decorations/Rock2"]
+polygon = PackedVector2Array(-20, 10, -15, -15, 0, -20, 15, -15, 20, 5, 10, 15, -10, 15)
+
+[node name="Rock3" type="StaticBody2D" parent="Decorations"]
+position = Vector2(500, 1400)
+
+[node name="RockShape" type="Polygon2D" parent="Decorations/Rock3"]
+color = Color(0.5, 0.5, 0.5, 1)
+polygon = PackedVector2Array(-20, 10, -15, -15, 0, -20, 15, -15, 20, 5, 10, 15, -10, 15)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Decorations/Rock3"]
+polygon = PackedVector2Array(-20, 10, -15, -15, 0, -20, 15, -15, 20, 5, 10, 15, -10, 15)
+
+[node name="Rock4" type="StaticBody2D" parent="Decorations"]
+position = Vector2(1850, 1420)
+
+[node name="RockShape" type="Polygon2D" parent="Decorations/Rock4"]
+color = Color(0.5, 0.5, 0.5, 1)
+polygon = PackedVector2Array(-20, 10, -15, -15, 0, -20, 15, -15, 20, 5, 10, 15, -10, 15)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Decorations/Rock4"]
+polygon = PackedVector2Array(-20, 10, -15, -15, 0, -20, 15, -15, 20, 5, 10, 15, -10, 15)
+
+[node name="NPCs" type="Node2D" parent="."]
+
+[node name="FoodVendorNarangerel" parent="NPCs" instance=ExtResource("2_npc")]
+position = Vector2(1200, 670)
+npc_name = "Food Vendor Narangerel"
+dialogue_lines = Array[String](["Hot food! Fresh mare's milk!", "Travelers need strength for the journey ahead.", "Welcome to the entrance of our settlement!", "My food will keep you warm on the steppe!"])
+
+[node name="SuppliesTraderBataar" parent="NPCs" instance=ExtResource("2_npc")]
+position = Vector2(1200, 1130)
+npc_name = "Supplies Trader Bataar"
+dialogue_lines = Array[String](["Need supplies? Rope, tools, tents?", "The market plaza is just ahead to the west.", "I have everything a traveler needs.", "Good prices today, my friend!"])
+
+[node name="WeatheredGuide" parent="NPCs" instance=ExtResource("2_npc")]
+position = Vector2(400, 900)
+npc_name = "Weathered Guide"
+dialogue_lines = Array[String](["Greetings, traveler. New to the Silk Road?", "The Great Khan controls all trade routes here.", "If you want to establish yourself, head to the plaza west.", "Prove yourself to the merchants - that's how you earn respect.", "The Khan only meets with those who have the merchants' backing."])
+
+[node name="InjuredTraveler" parent="NPCs" instance=ExtResource("2_npc")]
+position = Vector2(350, 650)
+npc_name = "Injured Traveler"
+dialogue_lines = Array[String](["*groans* Those cursed bandits...", "They ambushed my caravan on the western road.", "Took my entire shipment of spices... everything.", "If you're heading west, watch yourself out there.", "The bandits wear red cloth as tokens of their raids."])
+
+[node name="WorriedMother" parent="NPCs" instance=ExtResource("7_wandering")]
+position = Vector2(800, 500)
+npc_name = "Worried Mother Oyunaa"
+dialogue_lines = Array[String](["My husband went to trade in the plaza days ago...", "He should have returned by now.", "The roads have become so dangerous lately.", "I hope he's just delayed, not... *trails off*", "Please, if you see him, tell him to come home."])
+wander_radius = 80.0
+wander_speed = 25.0
+
+[node name="TravelingScholar" parent="NPCs" instance=ExtResource("7_wandering")]
+position = Vector2(1600, 600)
+npc_name = "Scholar Enkhtaivan"
+dialogue_lines = Array[String](["I'm documenting the trade routes of the Silk Road.", "Did you know caravans carry more than goods?", "They bring ideas, religions, technologies across continents.", "The Khan understands this - that's why he protects the roads.", "Well, when he can. The bandits grow bolder each season."])
+wander_radius = 120.0
+wander_speed = 35.0
+
+[node name="YoungHerder" parent="NPCs" instance=ExtResource("7_wandering")]
+position = Vector2(1000, 1300)
+npc_name = "Young Herder Batbayar"
+dialogue_lines = Array[String](["I'm learning to tend the herds from my father.", "One day I'll have my own horses to sell!", "The best horses come from the northern steppes.", "Merchant Erdene knows - she only buys the finest.", "Have you seen any stray horses? We lost one yesterday."])
+wander_radius = 100.0
+wander_speed = 40.0
+pause_time_min = 1.5
+pause_time_max = 3.0
+
+[node name="OldCaravaneer" parent="NPCs" instance=ExtResource("7_wandering")]
+position = Vector2(1800, 1200)
+npc_name = "Old Caravan Master Ganbaatar"
+dialogue_lines = Array[String](["I've traveled this road for forty years, young one.", "I've seen empires rise and fall along the Silk Road.", "The Khan's father was the one who first secured these routes.", "Now his son maintains the peace... mostly.", "The bandits? Bah! In my day, we fought off entire raiding parties!"])
+wander_radius = 60.0
+wander_speed = 20.0
+pause_time_min = 3.0
+pause_time_max = 6.0
+
+[node name="StreetPerformer" parent="NPCs" instance=ExtResource("7_wandering")]
+position = Vector2(1300, 900)
+npc_name = "Musician Tserendorj"
+dialogue_lines = Array[String](["*strums imaginary morin khuur*", "I play music for travelers and merchants!", "Songs carry news faster than messengers sometimes.", "I heard a tale of bandits to the west...", "But also of brave merchants who stand against them.", "Perhaps your story will become a song too!"])
+wander_radius = 90.0
+
+[node name="QuestItems" type="Node2D" parent="."]
+
+[node name="BanditToken" parent="QuestItems" instance=ExtResource("6_quest_item")]
+position = Vector2(150, 900)
+display_text = "Red Bandit Token"
+hint_text = "Press E to pick up the Bandit Token"
+
+[node name="SpiceSack" parent="QuestItems" instance=ExtResource("6_quest_item")]
+position = Vector2(200, 1100)
+item_name = "spice_sack"
+display_text = "Stolen Spice Sack"
+hint_text = "Press E to recover the Spice Sack"
+
+[node name="HorseRope" parent="QuestItems" instance=ExtResource("6_quest_item")]
+position = Vector2(1850, 550)
+item_name = "lost_horse_rope"
+display_text = "Lost Horse Lead Rope"
+hint_text = "Press E to pick up the Horse Rope"
+
+[node name="Borders" type="StaticBody2D" parent="."]
+
+[node name="NorthWall" type="CollisionShape2D" parent="Borders"]
+position = Vector2(1200, -25)
+shape = SubResource("RectangleShape2D_border")
+
+[node name="SouthWall" type="CollisionShape2D" parent="Borders"]
+position = Vector2(1200, 1825)
+shape = SubResource("RectangleShape2D_border")
+
+[node name="NorthEastWallSegment" type="CollisionShape2D" parent="Borders"]
+position = Vector2(2200, 400)
+rotation = 1.5708
+shape = SubResource("RectangleShape2D_border")
+
+[node name="SouthEastWallSegment" type="CollisionShape2D" parent="Borders"]
+position = Vector2(2200, 1400)
+rotation = 1.5708
+shape = SubResource("RectangleShape2D_border")
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector2(2000, 900)
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+limit_left = 0
+limit_top = 0
+limit_right = 2400
+limit_bottom = 1800
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Minimap" parent="UI" instance=ExtResource("4_minimap")]
+
+[node name="DialogueBox" parent="UI" instance=ExtResource("3_dialogue")]
+
+[node name="PickupNotification" parent="UI" instance=ExtResource("8_pickup")]
+
+[node name="Transitions" type="Node2D" parent="."]
+
+[node name="WestTransition" parent="Transitions" instance=ExtResource("5_transition")]
+position = Vector2(50, 900)
+target_scene = "res://mongolian_steppe_plaza.tscn"
+spawn_position = Vector2(1900, 900)
